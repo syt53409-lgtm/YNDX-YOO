@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>YNDX - Mobile Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-container" id="loginBox">
+    <h2>YNDX</h2>
+    <form id="loginForm" onsubmit="validateLogin(event)">
+      <div class="input-group">
+        <input type="text" id="username" required autocomplete="off">
+        <label for="username">Username</label>
+        <div class="error-msg" id="errorUsn">Format salah! Wajib diawali '!' (Contoh: !kyy).</div>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" required maxlength="8">
+        <label for="password">Password</label>
+        <div class="error-msg" id="errorPw">Wajib PAS 8 karakter (Campuran huruf BESAR, kecil, angka, simbol).</div>
+      </div>
+      <button type="submit" class="btn-login">LOGIN</button>
+    </form>
+  </div>
+
+  <div class="success-screen" id="successBox">
+    <div class="spinner"></div>
+    <h3>LOGIN SUCCESS!</h3>
+    <p>Menyiapkan dashboard Anda...</p>
+  </div>
+
+  <div class="dashboard-view" id="dashboardBox">
+    
+    <div class="dashboard-content" id="dashContent">
+      
+      <div class="main-showcase-box">
+        <video id="dashVideo" class="bg-video-render" autoplay muted loop playsinline>
+          <source src="name.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video HTML5.
+        </video>
+
+        <div class="inner-header">
+          <i class="fa-solid fa-ellipsis-vertical menu-trigger" onclick="toggleDropdown(event)"></i>
+          <h1 class="dashboard-title">YNDX</h1>
+          
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" onclick="showCustomPopup()"><i class="fa-solid fa-gear"></i> Pengaturan</a>
+            <a href="#" onclick="showCustomPopup()"><i class="fa-solid fa-user"></i> Profil Anda</a>
+            <a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="selection-box">
+        <div class="tab-item active" id="tabWA" onclick="switchTab('whatsapp')">WhatsApp</div>
+        <div class="tab-item" id="tabGroup" onclick="switchTab('group')">Wa Group</div>
+      </div>
+
+      <div class="form-container">
+        
+        <div id="dynamicInputArea" class="field-wrapper">
+          <label class="field-label" id="inputLabel">Nomor WhatsApp</label>
+          <input type="text" id="dynamicInput" placeholder="Contoh: 628123456xxx" autocomplete="off">
+        </div>
+
+        <div id="selectMenuWrapper" class="custom-select-wrapper">
+          <label class="field-label">Pilihan Fitur</label>
+          <div class="select-box-trigger" id="selectedMenuDisplay" onclick="toggleSelectDropdown(event)">
+            -- Pilih Fitur Menu --
+          </div>
+          <div class="select-options-list" id="selectOptionsList">
+            <div class="select-option-item" onclick="selectFitur('CRS IOS')">CRS IOS</div>
+            <div class="select-option-item" onclick="selectFitur('CRS ANDRO')">CRS ANDRO</div>
+            <div class="select-option-item" onclick="onclick=selectFitur('CRS INV')">CRS INV</div>
+            <div class="select-option-item" onclick="selectFitur('CRS SPM')">CRS SPM</div>
+            <div class="select-option-item" onclick="selectFitur('FC')">FC</div>
+            <div class="select-option-item" onclick="selectFitur('DELAY')">DELAY</div>
+          </div>
+        </div>
+
+        <button class="btn-confirm" onclick="showCustomPopup()">Konfirm</button>
+      </div>
+    </div>
+
+    <div class="watermark-text">DALAM TAHAP UJI COBA</div>
+
+    <div class="dashboard-footer">
+      <div class="footer-user">
+        <i class="fa-solid fa-circle-user"></i>
+        <span id="displayUser">!username</span>
+      </div>
+      <div class="footer-year">- 2026</div>
+    </div>
+
+    <div class="nav-bottom-right">
+      <button class="nav-btn" title="Naik" onclick="scrollContent(-200)">▲</button>
+      <button class="nav-btn" title="Turun" onclick="scrollContent(200)">▼</button>
+    </div>
+
+  </div>
+
+  <div class="custom-popup" id="customPopup">
+    <div class="popup-box">
+      <p>Fitur ini belum tersedia</p>
+      <button class="popup-btn" onclick="hideCustomPopup()">OKE</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

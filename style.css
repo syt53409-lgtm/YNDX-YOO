@@ -1,0 +1,565 @@
+/* Reset & Kunci Layar Utama */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle, #1a1c29 0%, #0e1017 100%);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* ==========================================================================
+   1. STYLE HALAMAN LOGIN
+   ========================================================================== */
+.login-container {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  width: 340px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.5s ease-in-out;
+  z-index: 10;
+}
+
+.login-container h2 {
+  margin: 0 0 30px 0;
+  font-size: 2.8rem;
+  letter-spacing: 4px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 0px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #555;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus {
+  border-bottom-color: #00dbde;
+}
+
+.input-group label {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: #999;
+  pointer-events: none;
+  transition: 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -12px;
+  left: 0;
+  color: #00dbde;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.error-msg {
+  color: #ff416c;
+  font-size: 0.8rem;
+  text-align: left;
+  margin-top: 5px;
+  display: none;
+  font-weight: 500;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 219, 222, 0.4);
+}
+
+.fade-out {
+  transform: scale(0.5) !important;
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ==========================================================================
+   2. STYLE SCREEN LOADING SUKSES
+   ========================================================================== */
+.success-screen {
+  display: none;
+  text-align: center;
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 0.5s ease-in-out;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top: 5px solid #00dbde;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 1s linear infinite;
+}
+
+.success-screen h3 {
+  font-size: 2rem;
+  color: #00dbde;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   3. STYLE DASHBOARD UTAMA
+   ========================================================================== */
+.dashboard-view {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.dashboard-content {
+  width: 100%;
+  height: 100%;
+  padding: 25px 20px 140px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* KOTAK BOX VIDEO UTAMA */
+.main-showcase-box {
+  width: 95%;
+  max-width: 440px;
+  height: 210px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.bg-video-render {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.inner-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 50px;
+  padding: 0 20px;
+  z-index: 5;
+}
+
+.menu-trigger {
+  position: absolute;
+  left: 25px;
+  font-size: 1.6rem;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 0 0 10px rgba(0, 219, 222, 0.8);
+  transition: 0.2s;
+}
+
+.dashboard-title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 20px rgba(0, 219, 222, 0.4);
+}
+
+/* DROPDOWN MENU ATAS */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 55px;
+  left: 20px;
+  background: rgba(15, 17, 26, 0.98);
+  border: 1px solid rgba(0, 219, 222, 0.4);
+  border-radius: 10px;
+  width: 190px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  z-index: 30;
+}
+
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ddd;
+  padding: 14px 18px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  color: #fff;
+}
+
+/* SELECTION TAB SWITCHER */
+.selection-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  padding: 5px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.tab-item.active {
+  color: #fff;
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  box-shadow: 0 5px 15px rgba(0, 219, 222, 0.4);
+}
+
+/* FORM CONTAINER UTAMA */
+.form-container {
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.field-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.field-label {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.form-container input {
+  width: 100%;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.form-container input:focus {
+  border-color: #00dbde;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 12px rgba(0, 219, 222, 0.4);
+}
+
+/* ==========================================================================
+   STYLE KOMPONEN MENU PILIHAN (DROPDOWN LIST BARU)
+   ========================================================================== */
+.custom-select-wrapper {
+  width: 100%;
+  position: relative;
+  margin-bottom: 25px;
+  display: block;
+}
+
+.select-box-trigger {
+  width: 100%;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.select-box-trigger:after {
+  content: '▼';
+  font-size: 0.8rem;
+  color: #00dbde;
+  transition: 0.3s ease;
+}
+
+.custom-select-wrapper.open .select-box-trigger {
+  border-color: #00dbde;
+  box-shadow: 0 0 12px rgba(0, 219, 222, 0.4);
+}
+
+.custom-select-wrapper.open .select-box-trigger:after {
+  transform: rotate(180deg);
+}
+
+/* List Pilihan Fitur Menu */
+.select-options-list {
+  display: none;
+  position: absolute;
+  top: 115%;
+  left: 0;
+  width: 100%;
+  background: #141621;
+  border: 1px solid rgba(0, 219, 222, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.select-options-list::-webkit-scrollbar {
+  width: 6px;
+}
+.select-options-list::-webkit-scrollbar-thumb {
+  background: #00dbde;
+  border-radius: 10px;
+}
+
+.select-option-item {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 1.05rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.select-option-item:last-child {
+  border-bottom: none;
+}
+
+.select-option-item:hover {
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  color: #fff;
+}
+
+/* TOMBOL KONFIRM */
+.btn-confirm {
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  border: none;
+  color: white;
+  padding: 14px 50px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 219, 222, 0.4);
+  transition: 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* FOOTER INFO */
+.dashboard-footer {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  text-align: left;
+  z-index: 5;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+.footer-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-user i {
+  color: #00dbde;
+}
+
+/* NAVIGASI PANAH VERTIKAL */
+.nav-bottom-right {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.nav-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* POPUP ALERT */
+.custom-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #141621;
+  border: 1px solid #00dbde;
+  padding: 35px;
+  border-radius: 14px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.popup-box p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.popup-btn {
+  background: linear-gradient(45deg, #00dbde, #fc00ff);
+  border: none;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.fade-in {
+  display: block !important;
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* ... [Pertahankan kode CSS lama Tuan di atas] ... */
+
+/* ==========================================================================
+   TAMBAHAN KODE: WATERMARK SAMAR UNTUK AREA BAWAH
+   ========================================================================== */
+.watermark-text {
+  position: absolute;
+  bottom: 22%; /* Menempatkannya tepat di area tengah bawah yang kosong */
+  left: 50%;
+  transform: translate(-50%, 0);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  
+  /* Logika warna menyatu background (sangat samar) */
+  color: rgba(255, 255, 255, 0.025); 
+  
+  /* Memastikan teks berada di lapisan paling belakang agar tidak mengganggu klik */
+  z-index: 0; 
+  pointer-events: none;
+  user-select: none;
+}
